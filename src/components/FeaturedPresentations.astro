@@ -24,36 +24,55 @@ const presentationsUrl = 'https://engineers-anime.connpass.com/presentation/'
 let presentations: Presentation[] = []
 
 try {
-  const response = await fetch(presentationsUrl, {
-    headers: { 'User-Agent': 'Mozilla/5.0' },
-  })
+  const seenUrls = new Set<string>()
+  let page = 1
 
-  if (!response.ok) throw new Error(`Status code ${response.status}`)
+  while (presentations.length < limit) {
+    const pageUrl = new URL(presentationsUrl)
+    if (page > 1) pageUrl.searchParams.set('page', String(page))
 
-  const root = parse(await response.text())
-
-  presentations = root
-    .querySelectorAll('.event_doc_area')
-    .flatMap((event) => {
-      const eventTitle = event.querySelector('.title_3 > a.left')?.text.trim() || ''
-
-      return event.querySelectorAll('.thumb210_block > li').map((item) => {
-        const presentationLink = item.querySelector(':scope > a')
-        const imageStyle = item.querySelector('.thumbnail_img')?.getAttribute('style') || ''
-        const imageMatch = imageStyle.match(/background-image:\s*url\(["']?(.+?)["']?\)/)
-
-        return {
-          title: item.querySelector('.doc_title')?.text.trim() || '',
-          url: presentationLink?.getAttribute('href') || presentationsUrl,
-          image: imageMatch?.[1] || null,
-          speaker: item.querySelector('.user_name')?.text.trim() || '',
-          speakerImage: item.querySelector('.presen_user img')?.getAttribute('src') || null,
-          eventTitle,
-        }
-      })
+    const response = await fetch(pageUrl, {
+      headers: { 'User-Agent': 'Mozilla/5.0' },
     })
-    .filter((presentation) => presentation.title)
-    .slice(0, limit)
+
+    if (!response.ok) throw new Error(`Status code ${response.status}`)
+
+    const root = parse(await response.text())
+
+    const pagePresentations = root
+      .querySelectorAll('.event_doc_area')
+      .flatMap((event) => {
+        const eventTitle = event.querySelector('.title_3 > a.left')?.text.trim() || ''
+
+        return event.querySelectorAll('.thumb210_block > li').map((item) => {
+          const presentationLink = item.querySelector(':scope > a')
+          const imageStyle = item.querySelector('.thumbnail_img')?.getAttribute('style') || ''
+          const imageMatch = imageStyle.match(/background-image:\s*url\(["']?(.+?)["']?\)/)
+
+          return {
+            title: item.querySelector('.doc_title')?.text.trim() || '',
+            url: presentationLink?.getAttribute('href') || presentationsUrl,
+            image: imageMatch?.[1] || null,
+            speaker: item.querySelector('.user_name')?.text.trim() || '',
+            speakerImage: item.querySelector('.presen_user img')?.getAttribute('src') || null,
+            eventTitle,
+          }
+        })
+      })
+      .filter((presentation) => presentation.title)
+
+    const newPresentations = pagePresentations.filter((presentation) => {
+      if (seenUrls.has(presentation.url)) return false
+      seenUrls.add(presentation.url)
+      return true
+    })
+
+    // Stop at the end of the list, including when connpass repeats the last page.
+    if (newPresentations.length === 0) break
+
+    presentations.push(...newPresentations.slice(0, limit - presentations.length))
+    page += 1
+  }
 } catch (error) {
   console.error('Error fetching Connpass presentations:', error)
 }
