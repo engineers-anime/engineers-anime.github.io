@@ -13,9 +13,9 @@
 - **ファイル**: `src/data/note-magazines.ts`
 - **形式**: `https://note.com/{ユーザーID}/m/{マガジンID}/rss`
 
-### 2. 同人誌（技術書典マーケット）
+### 2. 同人誌（技術書典オンラインマーケット）
 
-ビルド時に[技術書典マーケットのサークルページ](https://techbookfest.org/organization/h9UJDj59nXuDMYAw0LkVSd)から新着順に最大50冊の書名・紹介文・表紙を取得します。新刊は次回のビルドで反映されます。取得に失敗するとビルドが停止します。
+ビルド時に[技術書典オンラインマーケットのサークルページ](https://techbookfest.org/organization/h9UJDj59nXuDMYAw0LkVSd)から新着順に最大50冊の書名・紹介文・表紙を取得します。新刊は次回のビルドで反映されます。取得に失敗するとビルドが停止します。
 
 ### 3. キャラクターグッズ（SUZURI）
 

@@ -29,7 +29,7 @@ const query = `
 `
 
 async function fetchBooks(): Promise<Book[]> {
-  // 技術書典の公開マーケットと同じセッションで書籍一覧を取得する
+  // 技術書典オンラインマーケットと同じセッションで書籍一覧を取得する
   const page = await fetch(shopUrl, { signal: AbortSignal.timeout(10000) })
   const cookie = page.headers
     .getSetCookie()
