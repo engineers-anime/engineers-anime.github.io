@@ -82,9 +82,8 @@ if (apiKey) {
                   </div>
                 )}
                 <div class="flex items-center gap-2">
-                  <Icon name="lucide:tag" size="1.2rem" class="text-primary-500" />
+                  <Icon aria-hidden="true" name="lucide:tag" size="1.2rem" />
                   <span>
-                    <strong>{t.goods.price}</strong>{' '}
                     {(product.discountedPriceWithTax || product.priceWithTax).toLocaleString(t.locale)}
                     {t.goods.yen}
                   </span>

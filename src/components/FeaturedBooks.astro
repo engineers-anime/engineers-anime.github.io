@@ -1,61 +1,16 @@
 ---
 import { Card, Heading, Link } from 'accessible-astro-components'
 import { Icon } from 'astro-icon/components'
-import { parse } from 'node-html-parser'
-import { books } from '../data/booth-books'
+import { books, shopUrl } from '../data/techbookfest-books'
 import { getTranslations } from '../i18n'
 
-/**
- * FeaturedBooks Component
- *
- * @description A component that displays published books from BOOTH
- */
 interface Props {
-  /**
-   * Additional classes to apply to the section
-   */
   class?: string
-  /**
-   * The title for the section
-   * @default "発行した同人誌"
-   */
   title?: string
 }
 
-const { class: className, title = '制作した技術同人誌' } = Astro.props
 const t = getTranslations(Astro.url.pathname)
-const sectionTitle = title === '制作した技術同人誌' ? t.books.title : title
-
-const bookDetails = await Promise.all(
-  books.map(async (url) => {
-    let details = {
-      title: 'エンジニアニメ技術同人誌',
-      description: 'アニメと技術を掛け合わせた知見をまとめた一冊です。',
-      image: 'https://placehold.co/640x360?text=BOOTH+Book',
-      url: url,
-    }
-
-    try {
-      const res = await fetch(url, {
-        headers: { 'User-Agent': 'Mozilla/5.0' },
-      })
-      const html = await res.text()
-      const root = parse(html)
-
-      const ogTitle = root.querySelector('meta[property="og:title"]')?.getAttribute('content')
-      const ogDesc = root.querySelector('meta[property="og:description"]')?.getAttribute('content')
-      const ogImage = root.querySelector('meta[property="og:image"]')?.getAttribute('content')
-
-      if (ogTitle) details.title = ogTitle.replace(' - BOOTH', '')
-      if (ogDesc) details.description = ogDesc
-      if (ogImage) details.image = ogImage
-    } catch (e) {
-      console.error('Error fetching BOOTH OG info:', e)
-    }
-
-    return details
-  }),
-)
+const { class: className, title: sectionTitle = t.books.title } = Astro.props
 ---
 
 <section id="published-books" class:list={[className, 'my-64']}>
@@ -64,15 +19,24 @@ const bookDetails = await Promise.all(
     <p class="mb-8 text-xl">{t.books.description}</p>
     <div class="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-3">
       {
-        bookDetails.map((book) => (
+        books.map((book) => (
           <Card class="product-card book-card" img={book.image} url={book.url} headingLevel="h2" title={book.title}>
-            <p class="line-clamp-4">{book.description}</p>
+            {book.price != null && (
+              <div class="mb-3 flex items-center gap-2">
+                <Icon aria-hidden="true" name="lucide:tag" size="1.2rem" />
+                <span>
+                  {book.price.toLocaleString(t.locale)}
+                  {t.books.yen}
+                </span>
+              </div>
+            )}
+            {book.description && <p class="line-clamp-4">{book.description}</p>}
           </Card>
         ))
       }
     </div>
     <div class="mt-12">
-      <Link href="https://engineers-anime.booth.pm/" isButton isExternal animateOnHover animationType="nudge">
+      <Link href={shopUrl} isButton isExternal animateOnHover animationType="nudge">
         {t.books.more}
         <Icon aria-hidden="true" name="lucide:shopping-cart" size="1.5rem" />
       </Link>

@@ -108,15 +108,15 @@ export default {
   books: {
     title: 'Published Anthology Books',
     description:
-      'Explore anthology books written by community members about lessons they have learned from anime. Book descriptions and purchase pages are available in Japanese.',
-    more: 'View more books on BOOTH',
+      'Explore anthology books written by community members about lessons they have learned from anime. You can buy PDF editions on TechBookFest Market. Book descriptions and purchase pages are available in Japanese.',
+    yen: ' JPY',
+    more: 'View books on TechBookFest Market',
   },
   goods: {
     title: 'Character Goods',
     description:
       'Explore original EngineerAnime character goods available on SUZURI. Product details and purchases are available in Japanese.',
     more: 'View more goods on SUZURI',
-    price: 'Price:',
     yen: ' JPY',
     empty: 'No character goods are available right now.',
   },

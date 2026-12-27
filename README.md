@@ -13,12 +13,9 @@
 - **ファイル**: `src/data/note-magazines.ts`
 - **形式**: `https://note.com/{ユーザーID}/m/{マガジンID}/rss`
 
-### 2. 同人誌（BOOTH）の追加
+### 2. 同人誌（技術書典マーケット）
 
-`src/data/booth-books.ts` の配列に商品 URL を追加します。商品名・説明・画像はビルド時に BOOTH から取得します。
-
-- **ファイル**: `src/data/booth-books.ts`
-- **形式**: `https://engineers-anime.booth.pm/items/{商品ID}`
+ビルド時に[技術書典マーケットのサークルページ](https://techbookfest.org/organization/h9UJDj59nXuDMYAw0LkVSd)から新着順に最大50冊の書名・紹介文・表紙を取得します。新刊は次回のビルドで反映されます。取得に失敗するとビルドが停止します。
 
 ### 3. キャラクターグッズ（SUZURI）
 
