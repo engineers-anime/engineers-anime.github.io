@@ -53,13 +53,15 @@ GitHub Actions タブから `Deploy Astro site` ワークフローを `Run workf
 
 ### 必要な環境
 
-- Node.js 22.12 以上
+- Node.js 24 系（[mise.toml](./mise.toml) で指定）
+
+リポジトリのルートで `mise install` を実行してから、`npm ci` で依存関係をインストールします。
 
 ### コマンド
 
 | コマンド          | 内容                                   |
 | :---------------- | :------------------------------------- |
-| `npm install`     | 依存関係のインストール                 |
+| `npm ci`          | 依存関係のインストール                 |
 | `npm run dev`     | ローカル開発サーバーの起動             |
 | `npm run build`   | 本番用ビルドの生成                     |
 | `npm run preview` | ビルド済みファイルのローカルプレビュー |
